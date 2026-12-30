@@ -1,6 +1,12 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
+if (import.meta.env.DEV && window.location.hostname === "127.0.0.1") {
+  const localhostUrl = new URL(window.location.href);
+  localhostUrl.hostname = "localhost";
+  window.location.replace(localhostUrl.toString());
+}
+
 const firebaseConfig = {
   apiKey: "AIzaSyDsFdO_vsLHv3BO89Ji_kQUOVuEt8R9g0w",
   authDomain: "skillverfiy.firebaseapp.com",
